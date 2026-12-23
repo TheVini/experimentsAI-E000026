@@ -16,7 +16,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | scientific machine learning, tabular regression |
 | Relevance at conclusion | 2.65 |
 | Relevance at last commit | 2.65 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25579571](https://doi.org/10.5281/zenodo.25579571) (all versions); v1.0.0: [10.5281/zenodo.25579572](https://doi.org/10.5281/zenodo.25579572) |
+| Hugging Face dataset | [Vigomba/experimentsAI-E000026](https://huggingface.co/datasets/Vigomba/experimentsAI-E000026) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
