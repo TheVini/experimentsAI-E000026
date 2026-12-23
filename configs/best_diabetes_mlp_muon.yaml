@@ -1,0 +1,8 @@
+arm: mlp_muon
+aux_lr: 0.02784733336239777
+head_init_mult: 2.123908886380926
+lr: 0.1515246690695887
+median_val_nrmse: 1.018115222454071
+task: diabetes
+val_nrmse: 0.8361321091651917
+weight_decay: 0.007489220747967382

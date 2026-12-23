@@ -1,0 +1,17 @@
+{
+ "task": "gauss",
+ "arm": "wav_muon",
+ "seed": 3,
+ "data_seed": 103,
+ "cfg": {
+  "lr": 0.12795036897402634,
+  "weight_decay": 4.87351865072249e-06,
+  "head_init_mult": 0.15703901608090887,
+  "aux_lr": 0.022674242866673414
+ },
+ "val_nrmse": 0.005645918659865856,
+ "test_nrmse": 0.005918583832681179,
+ "train_seconds": 67.30333645599967,
+ "diverged": false,
+ "params": 4367
+}

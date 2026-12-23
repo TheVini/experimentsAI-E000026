@@ -1,0 +1,142 @@
+id: E000026-r2
+title: Muon vs AdamW for a wavelet-KAN and an MLP on regression tasks (revised version r2)
+slug: muon-wavkan-regression
+status: concluded
+derived_from: E000026
+revision_of:
+  experiment: E000026
+  reason: 'Rigor review of 2026-12-22: one tuning seed, draws shared across arms, Muon with one more tuned hyperparameter
+    than AdamW, one data split per task.'
+techniques:
+- Muon optimizer
+- Wav-KAN
+- Kolmogorov-Arnold networks
+- scientific regression
+references:
+- title: Benchmarking Optimizers for MLPs in Tabular Deep Learning (arXiv:2604.15297)
+  url: https://arxiv.org/abs/2604.15297
+  reason: Muon vs AdamW on MLPs, tabular regression
+- title: Many Optimizers But Only One Training Path (arXiv:2608.18810)
+  url: https://arxiv.org/pdf/2608.18810
+  reason: small-network dissent for Muon
+- title: On Training of Kolmogorov-Arnold Networks (arXiv:2411.05296)
+  url: https://arxiv.org/pdf/2411.05296
+  reason: KAN training, no Muon
+- title: Which Optimizer Works Best for PINNs and KANs? (arXiv:2501.16371)
+  url: https://arxiv.org/abs/2501.16371
+  reason: optimizer comparison for KANs
+- title: 'Wav-KAN: Wavelet Kolmogorov-Arnold Networks (arXiv:2405.12832)'
+  url: https://arxiv.org/abs/2405.12832
+  reason: the architecture
+pros:
+- Wav-KAN result replicated under a fairer protocol and larger (AdamW better by 47-155% on 4 of 6 tasks)
+- Muon still lowers a small MLP's error by 26% (diabetes) and 35% (gauss)
+- Version 1 and r2 differ only in the protocol, so the comparison isolates the tuning effect
+cons:
+- MLP gains from version 1 shrink (relmom 47% to 11%, planck 77% to 11%, inconclusive) when AdamW gets a fourth tuned hyperparameter
+- AdamW 2.6 times better on coulomb for the MLP
+- Noise-free formulas, 5k-parameter networks, full-batch, one tuning budget; five processes shared the GPU so run times are
+  not comparable
+potential_benefits: 'Fairer optimizer comparisons: give every arm the same number of tuned hyperparameters and independent
+  draws before crediting Muon with a gain'
+fields:
+- scientific machine learning
+- tabular regression
+conclusion: 'With four tuned hyperparameters in every arm, independent draws, three tuning seeds and new data for each seed
+  (small networks, six tasks, one tuning budget), Muon again did not help a small Wav-KAN: its test error was 47-155% higher
+  than with AdamW on four tasks (Holm p < 0.0001) and equivalent on two, while the Muon gain on a parameter-matched MLP shrank
+  to 26% and 35% lower error on two tasks and became inconclusive on two others (version 1: 47-77%), so the Wav-KAN result
+  replicates and the MLP result replicates only in direction'
+concluded_on: '2026-12-22'
+hypothesis:
+  h1: 'Version 1 result holds under a stricter protocol: for each of 6 tasks the Wav-KAN trained with Muon differs from the
+    same Wav-KAN trained with AdamW by at least 10% in test nRMSE (expected: higher error with Muon on gauss, relmom, coulomb,
+    planck), and the MLP trained with Muon is better than with AdamW (expected: diabetes, gauss, relmom, planck).'
+  h0: Equivalence within 10% (TOST) or inconclusive.
+  preregistered_on: '2026-12-22'
+  preregistered_commit: f9916ac
+findings:
+- id: F-078
+  kind: negative
+  statement: 'With 4 tuned hyperparameters in every arm, independent draws, 3 tuning seeds and new data for every final seed,
+    Muon still did not improve a small Wav-KAN on regression: test nRMSE was 47-155% higher than with AdamW on gauss, relmom,
+    coulomb and planck (ratios 1.47-2.55, Holm p < 0.0001, d = 2.9-7.6), equivalent on california (1.00) and diabetes (0.99),
+    10 seeds; revises F-065.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-065
+- id: F-079
+  kind: negative
+  statement: 'The Muon gain on a parameter-matched small MLP is much smaller than in version 1: 26% lower error on diabetes
+    (Holm p = 0.0001) and 35% on gauss (p < 0.0001), inconclusive on relmom (0.89) and planck (0.89), equivalent on california,
+    AdamW 2.6 times better on coulomb; revises F-066.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-066
+- id: F-080
+  kind: positive
+  statement: The Wav-KAN advantage over the MLP with AdamW (E000012) holds under the stricter protocol (gauss 0.39, relmom
+    0.50, planck 0.83, diabetes 0.85; coulomb 4.17 in favour of the MLP) and with Muon on both the MLP is better on diabetes,
+    gauss, coulomb and planck (exploratory, uncorrected p).
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-22'
+    N: 1.5
+    E: 4.0
+    R: 2.5
+    trl: 3
+    A: 2.5
+    C: 4.0
+    justification: &id001
+      N: Under-tuned AdamW baselines in optimizer comparisons are documented (Fantastic Pretraining Optimizers, arXiv:2509.02046)
+        and Muon beats AdamW on tabular MLPs (arXiv:2604.15297); a replication of our own E000026 with equal tuned hyperparameters
+        and independent draws, on Wav-KAN regression, was not found in searches of 2026-12-22, so novelty is limited to the
+        stricter protocol.
+      E: 6 tasks x 4 arms x 10 seeds with new data or split per seed, 16 independent trials x 3 tuning seeds, Holm and TOST.
+        AdamW better on four Wav-KAN tasks (ratios 1.47-2.55, Holm p < 0.0001, d = 2.9-7.6) and Muon better on two MLP tasks
+        (0.74 and 0.65); the MLP verdict changes on two tasks against v1 (4 of 6 agree). Limited to small networks, noise-free
+        formulas and one tuning budget.
+      R: Pinned `uv.lock`, committed code and configs, plan pushed before the first run (commit f9916ac); about 3 h 10 min
+        wall-clock on one consumer GPU with five processes sharing it; not run from a clean clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on small benchmarks.'
+      A: 'Practical advice for small regression networks: do not use Muon for the Wav-KAN as built; for an MLP expect a smaller
+        Muon gain than a lightly tuned AdamW baseline suggests (26-35% on two of six tasks); small scale limits transfer.'
+      C: Muon and KANs are both active topics; scored 4.0 as for the other Muon experiments.
+    search_queries: &id002
+    - Muon optimizer baseline tuning fairness AdamW hyperparameter budget small networks comparison
+    - Kolmogorov-Arnold network optimizer comparison Muon wavelet KAN regression AdamW replication
+  last_commit:
+    date: '2026-12-22'
+    N: 1.5
+    E: 4.0
+    R: 2.5
+    trl: 3
+    A: 2.5
+    C: 4.0
+    justification: *id001
+    search_queries: *id002
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Muon optimizer
+- Wav-KAN
+- Kolmogorov-Arnold networks
+- scientific regression
+- negative results
+- reproducibility
+abstract: 'In a first experiment Muon raised the test error of a small wavelet-KAN by 20-43% on four regression tasks and
+  cut the error of an MLP by up to 77%. We repeat it with four tuned hyperparameters in every arm, independent random-search
+  draws, three tuning seeds and new data for each of 10 final seeds. The Wav-KAN result replicates and is larger (AdamW better
+  by 47-155% on four tasks, equivalent on two), while the MLP result replicates only in direction: Muon is better on two tasks
+  (26% and 35% lower error) but inconclusive on two others where version 1 reported 47% and 77%.'

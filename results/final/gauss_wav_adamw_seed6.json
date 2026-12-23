@@ -1,0 +1,17 @@
+{
+ "task": "gauss",
+ "arm": "wav_adamw",
+ "seed": 6,
+ "data_seed": 106,
+ "cfg": {
+  "lr": 0.02883551780939257,
+  "weight_decay": 0.009485988551614295,
+  "head_init_mult": 1.117181676030097,
+  "one_minus_beta2": 0.027420501547321573
+ },
+ "val_nrmse": 0.00263562286272645,
+ "test_nrmse": 0.0022640726529061794,
+ "train_seconds": 45.02536724499987,
+ "diverged": false,
+ "params": 4367
+}

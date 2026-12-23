@@ -1,0 +1,11 @@
+relmom exit=1
+diabetes exit=1
+relmom retry exit=1
+diabetes retry exit=0
+coulomb exit=0
+planck exit=0
+gauss exit=0
+california exit=0
+ALL DONE secs=11233
+analyze exit=0
+relmom retry2 exit=0

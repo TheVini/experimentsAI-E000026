@@ -1,0 +1,22 @@
+{
+  "title": "E000026-r2: Muon vs AdamW for a wavelet-KAN and an MLP on regression tasks (revised version r2)",
+  "upload_type": "dataset",
+  "description": "In a first experiment Muon raised the test error of a small wavelet-KAN by 20-43% on four regression tasks and cut the error of an MLP by up to 77%. We repeat it with four tuned hyperparameters in every arm, independent random-search draws, three tuning seeds and new data for each of 10 final seeds. The Wav-KAN result replicates and is larger (AdamW better by 47-155% on four tasks, equivalent on two), while the MLP result replicates only in direction: Muon is better on two tasks (26% and 35% lower error) but inconclusive on two others where version 1 reported 47% and 77%. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "Muon optimizer",
+    "Wav-KAN",
+    "Kolmogorov-Arnold networks",
+    "scientific regression",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22"
+}

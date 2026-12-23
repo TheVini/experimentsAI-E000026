@@ -1,0 +1,17 @@
+{
+ "task": "planck",
+ "arm": "mlp_muon",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "lr": 0.010290214297537839,
+  "weight_decay": 1.4549738718090183e-06,
+  "head_init_mult": 1.6654593196728291,
+  "aux_lr": 0.009978746094756014
+ },
+ "val_nrmse": 0.0009644509409554303,
+ "test_nrmse": 0.001037644688040018,
+ "train_seconds": 32.35965908899925,
+ "diverged": false,
+ "params": 4417
+}

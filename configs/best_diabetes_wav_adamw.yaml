@@ -1,0 +1,8 @@
+arm: wav_adamw
+head_init_mult: 0.6926027900607366
+lr: 0.014689409466421183
+median_val_nrmse: 0.9931684633096058
+one_minus_beta2: 0.043941409927865736
+task: diabetes
+val_nrmse: 0.8747561375300089
+weight_decay: 0.0003020288552568137

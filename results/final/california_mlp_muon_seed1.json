@@ -1,0 +1,17 @@
+{
+ "task": "california",
+ "arm": "mlp_muon",
+ "seed": 1,
+ "data_seed": 101,
+ "cfg": {
+  "lr": 0.005948358750755559,
+  "weight_decay": 0.002717851790632,
+  "head_init_mult": 0.10663221649604467,
+  "aux_lr": 0.0024047389337033234
+ },
+ "val_nrmse": 0.4875328242778778,
+ "test_nrmse": 0.48388001322746277,
+ "train_seconds": 13.294605482000406,
+ "diverged": false,
+ "params": 4801
+}

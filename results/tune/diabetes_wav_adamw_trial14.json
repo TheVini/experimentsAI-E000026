@@ -1,0 +1,21 @@
+{
+ "task": "diabetes",
+ "arm": "wav_adamw",
+ "trial": 14,
+ "cfg": {
+  "lr": 0.002283451518433471,
+  "weight_decay": 7.678496235353753e-05,
+  "head_init_mult": 0.4194173538855161,
+  "one_minus_beta2": 0.01065895168035994
+ },
+ "val_nrmse": 1.0167213479677837,
+ "val_nrmse_by_seed": [
+  1.0348560810089111,
+  1.016206979751587,
+  0.9991009831428528
+ ],
+ "test_nrmse": 0.9974385301272074,
+ "train_seconds": 88.38138510400086,
+ "diverged": false,
+ "params": 5005
+}

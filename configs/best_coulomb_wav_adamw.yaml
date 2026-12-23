@@ -1,0 +1,8 @@
+arm: wav_adamw
+head_init_mult: 0.10780278753881545
+lr: 0.011076466376804232
+median_val_nrmse: 0.01676509513830145
+one_minus_beta2: 0.043557915297736685
+task: coulomb
+val_nrmse: 0.01197864922384421
+weight_decay: 3.182159034026856e-05

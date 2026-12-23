@@ -1,0 +1,17 @@
+{
+ "task": "california",
+ "arm": "mlp_adamw",
+ "seed": 0,
+ "data_seed": 100,
+ "cfg": {
+  "lr": 0.011921571696668146,
+  "weight_decay": 1.4580583995570648e-06,
+  "head_init_mult": 0.15032522596819467,
+  "one_minus_beta2": 0.002108384675410309
+ },
+ "val_nrmse": 0.4565243422985077,
+ "test_nrmse": 0.45695361495018005,
+ "train_seconds": 3.087270869000349,
+ "diverged": false,
+ "params": 4801
+}
